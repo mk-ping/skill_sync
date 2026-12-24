@@ -217,7 +217,7 @@ def make_session_factory(database_url: str) -> sessionmaker:
         kwargs["connect_args"] = {"check_same_thread": False, "timeout": 30}  # worker threads share the engine; wait for locks
         if ":memory:" in database_url or database_url in ("sqlite://", "sqlite:///"):
             kwargs["poolclass"] = StaticPool
-    engine = create_engine(database_url, **kwargs)
+    engine = create_engine(database_url, pool_pre_ping=True, **kwargs)
     if database_url.startswith("sqlite"):
         from sqlalchemy import event
 
